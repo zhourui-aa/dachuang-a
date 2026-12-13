@@ -6,7 +6,7 @@ services:
     runtime: node
     plan: free
     # 构建：先构建前端，再安装后端依赖
-    buildCommand: cd frontend && npm ci && npm run build && cd ../server && npm ci
+    buildCommand: cd frontend && npm ci --include=dev && npm run build && cd ../server && npm ci
     # 启动：后端同时提供 API 和前端页面（frontend/dist）
     startCommand: node server/src/index.js
     healthCheckPath: /health
