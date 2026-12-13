@@ -1,0 +1,24 @@
+# 依赖与构建产物
+**/node_modules
+frontend/dist
+
+# 版本控制与编辑器
+.git
+.idea
+.vscode
+
+# 文档
+docs
+deploy
+README.md
+
+# 敏感与环境文件（server/.env 含密钥，绝不打进镜像）
+server/.env
+.env
+*.log
+
+# 本地数据库（运行时重新生成种子数据）
+server/data
+data
+
+.DS_Store
