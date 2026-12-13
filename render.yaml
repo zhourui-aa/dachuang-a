@@ -1,0 +1,26 @@
+# Render 免费部署蓝图（Blueprint）
+# 用法：Render 控制台 → New → Blueprint → 选择本仓库，会自动读取本文件创建服务
+services:
+  - type: web
+    name: gdcit
+    runtime: node
+    plan: free
+    # 构建：先构建前端，再安装后端依赖
+    buildCommand: cd frontend && npm ci --include=dev && npm run build && cd ../server && npm ci
+    # 启动：后端同时提供 API 和前端页面（frontend/dist）
+    startCommand: node server/src/index.js
+    healthCheckPath: /health
+    envVars:
+      # Node 24：后端使用 node:sqlite，需要 Node >= 22.5
+      - key: NODE_VERSION
+        value: "24"
+      # JWT 密钥：由 Render 随机生成，无需手动填
+      - key: JWT_SECRET
+        generateValue: true
+      # DeepSeek 密钥：需在 Render 控制台手动填写（不写进仓库）
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: DEEPSEEK_BASE_URL
+        value: https://api.deepseek.com
+      - key: DEEPSEEK_MODEL
+        value: deepseek-chat
